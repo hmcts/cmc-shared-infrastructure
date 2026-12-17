@@ -4,7 +4,7 @@ data "azurerm_user_assigned_identity" "jenkins" {
 }
 
 module "cmc-vault" {
-  source                  = "git@github.com:hmcts/cnp-module-key-vault?ref=DTSPO-31965/remove-jenkins-ptl-access"
+  source                  = "git@github.com:hmcts/cnp-module-key-vault?ref=master"
   name                    = "cmc-${var.env}"
   product                 = var.product
   env                     = var.env
@@ -15,6 +15,8 @@ module "cmc-vault" {
   product_group_object_id = "68839600-92da-4862-bb24-1259814d1384"
   common_tags             = local.tags
   create_managed_identity = true
+
+  grant_preview_jenkins_access = var.env == "aat"
 }
 
 data "azurerm_key_vault" "cmc_key_vault" {
